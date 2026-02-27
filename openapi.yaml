@@ -1,0 +1,49 @@
+openapi: 3.0.0
+info:
+  title: Student Grades API
+  version: 1.0.0
+
+paths:
+  /grades:
+    post:
+      summary: Add a student grade
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [studentId, subject, grade]
+              properties:
+                studentId:
+                  type: string
+                subject:
+                  type: string
+                grade:
+                  type: number
+      responses:
+        '201':
+          description: Grade added successfully
+        '400':
+          description: Invalid input
+
+    get:
+      summary: Get all grades
+      responses:
+        '200':
+          description: List of grades
+
+  /grades/{studentId}:
+    get:
+      summary: Get grades for a student
+      parameters:
+        - name: studentId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Student grades
+        '404':
+          description: Student not found
